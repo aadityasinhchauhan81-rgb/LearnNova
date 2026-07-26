@@ -1,0 +1,12 @@
+.hero-illustration {
+  width: 100%;
+  max-width: 540px;
+  display: block;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 24px 48px rgba(99,102,241,0.14));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-18px); }
+}

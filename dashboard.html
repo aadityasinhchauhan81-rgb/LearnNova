@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LearnNova | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+
+<style>
+/* ── Reset ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sidebar-w: 260px;
+  --topbar-h: 72px;
+  --c-bg:      #f4f5fb;
+  --c-sidebar: #1e1b4b;
+  --c-sidebar2: #2d2a6e;
+  --c-primary: #4338ca;
+  --c-purple:  #7c3aed;
+  --c-blue:    #3b82f6;
+  --c-pink:    #ec4899;
+  --c-green:   #10b981;
+  --c-orange:  #f59e0b;
+  --c-white:   #ffffff;
+  --c-text:    #1e1b3a;
+  --c-muted:   #6b7280;
+  --c-border:  #e5e7f0;
+  --radius:    16px;
+  --shadow:    0 4px 24px rgba(67,56,202,0.08);
+  --shadow-md: 0 8px 32px rgba(67,56,202,0.12);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════════════════ */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--c-sidebar);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+
+/* Sidebar gradient overlay */
+.sidebar::before {
+  content: "";
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.25), transparent 70%);
+  pointer-events: none;
+}
+
+/* Brand */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 24px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: relative; z-index: 1;
+}
+
+.sidebar-logo-box {
+  width: 40px; height: 40px;
+  background: white;
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+.sidebar-logo-box img { width: 26px; height: 26px; object-fit: contain; }
+
+.sidebar-brand-text h2 {
+  font-size: 17px; font-weight: 800;
+  color: white; line-height: 1;
+}
+.sidebar-brand-text h2 span {
+  background: linear-gradient(90deg, #a5b4fc, #c4b5fd);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sidebar-brand-text p {
+  font-size: 10px; color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+/* Nav */
+.sidebar-nav {
+  flex: 1;
+  padding: 20px 14px;
+  overflow-y: auto;
+  position: relative; z-index: 1;
+}
+
+.nav-section-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  padding: 0 10px;
+  margin: 18px 0 8px;
+}
+.nav-section-label:first-child { margin-top: 0; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px; font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  margin-bottom: 2px;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(99,102,241,0.35), rgba(124,58,237,0.25));
+  color: white;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.2);
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 25%; bottom: 25%;
+  width: 3px;
+  background: linear-gradient(180deg, #818cf8, #a855f7);
+  border-radius: 0 4px 4px 0;
+}
+
+.nav-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+  background: rgba(255,255,255,0.07);
+  transition: background 0.2s;
+}
+
+.nav-item.active .nav-icon {
+  background: rgba(99,102,241,0.3);
+}
+
+.nav-item:hover .nav-icon {
+  background: rgba(255,255,255,0.12);
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px; font-weight: 700;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Sidebar user profile */
+.sidebar-user {
+  padding: 16px 18px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 12px;
+  position: relative; z-index: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 0;
+}
+.sidebar-user:hover { background: rgba(255,255,255,0.05); }
+
+.user-avatar-sm {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700; color: white;
+  flex-shrink: 0; overflow: hidden;
+}
+.user-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+.sidebar-user-info { flex: 1; overflow: hidden; }
+.sidebar-user-info strong {
+  display: block; font-size: 13px; font-weight: 600;
+  color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sidebar-user-info span {
+  font-size: 11px; color: rgba(255,255,255,0.4);
+}
+
+/* ══════════════════════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════════════════════ */
+.main-wrap {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+/* ── Topbar ─────────────────────────────────────────── */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-border);
+  display: flex; align-items: center;
+  padding: 0 32px;
+  gap: 16px;
+  position: sticky; top: 0; z-index: 50;
+}
+
+.topbar-greeting {
+  flex: 1;
+}
+.topbar-greeting h1 {
+  font-size: 17px; font-weight: 700; color: var(--c-text); line-height: 1;
+}
+.topbar-greeting p {
+  font-size: 12px; color: var(--c-muted); margin-top: 2px;
+}
+
+/* Search */
+.search-box {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--c-bg);
+  border: 1.5px solid var(--c-border);
+  border-radius: 12px;
+  padding: 9px 16px;
+  min-width: 240px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-box:focus-within {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(67,56,202,0.1);
+}
+.search-box svg { width: 16px; height: 16px; color: var(--c-muted); flex-shrink: 0; }
+.search-box input {
+  border: none; outline: none; background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; color: var(--c-text); width: 100%;
+}
+.search-box input::placeholder { color: var(--c-muted); }
+
+/* Topbar actions */
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  border: 1.5px solid var(--c-border);
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  position: relative;
+}
+.icon-btn:hover {
+  border-color: var(--c-primary);
+  background: #eef2ff;
+  transform: translateY(-1px);
+}
+
+.notif-dot {
+  position: absolute; top: 7px; right: 7px;
+  width: 7px; height: 7px;
+  background: var(--c-pink); border-radius: 50%;
+  border: 1.5px solid white;
+}
+
+/* User pill */
+.topbar-user {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--c-bg); border: 1.5px solid var(--c-border);
+  border-radius: 12px; padding: 7px 14px 7px 7px;
+  cursor: pointer; transition: border-color 0.2s;
+}
+.topbar-user:hover { border-color: var(--c-primary); }
+
+.topbar-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white; overflow: hidden;
+}
+.topbar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.topbar-user-name { font-size: 13px; font-weight: 600; color: var(--c-text); }
+
+/* ── Main Content ────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  padding: 28px 32px 40px;
+  overflow-y: auto;
+}
+
+/* ── Welcome Banner ──────────────────────────────────── */
+.welcome-banner {
+  background: linear-gradient(125deg, #4338ca 0%, #6d28d9 50%, #a855f7 100%);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative; overflow: hidden;
+  animation: slide-in 0.5s ease;
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute; top: -60px; right: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.welcome-banner::after {
+  content: "";
+  position: absolute; bottom: -40px; left: 200px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.welcome-text h2 {
+  font-size: 22px; font-weight: 800; color: white;
+  margin-bottom: 6px; position: relative; z-index: 1;
+}
+.welcome-text p {
+  font-size: 13px; color: rgba(255,255,255,0.7);
+  position: relative; z-index: 1;
+}
+
+.welcome-cta {
+  display: flex; align-items: center; gap: 10px;
+  position: relative; z-index: 1;
+}
+
+.streak-badge {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px; padding: 10px 18px;
+  text-align: center; backdrop-filter: blur(8px);
+}
+.streak-badge .num {
+  font-size: 22px; font-weight: 800; color: white;
+  display: block; line-height: 1;
+}
+.streak-badge .lbl {
+  font-size: 10px; color: rgba(255,255,255,0.7);
+  display: block; margin-top: 2px;
+}
+
+/* ── Stats Row ───────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 16px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: slide-in 0.5s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+
+.stat-info { flex: 1; }
+.stat-info .val {
+  font-size: 24px; font-weight: 800;
+  color: var(--c-text); line-height: 1;
+}
+.stat-info .lbl {
+  font-size: 12px; color: var(--c-muted);
+  margin-top: 3px;
+}
+
+.stat-change {
+  font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 999px;
+}
+.stat-change.up   { background: #d1fae5; color: #059669; }
+.stat-change.warn { background: #fef3c7; color: #d97706; }
+
+/* ── Two column layout ──────────────────────────────── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 22px;
+}
+
+/* ── Feature Cards ───────────────────────────────────── */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.section-header h3 {
+  font-size: 16px; font-weight: 700; color: var(--c-text);
+}
+.section-header a {
+  font-size: 12px; color: var(--c-primary); font-weight: 600;
+  text-decoration: none;
+}
+.section-header a:hover { text-decoration: underline; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.feature-card {
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(99,102,241,0.2);
+}
+
+.feature-card-icon {
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 14px;
+}
+.feature-card h4 {
+  font-size: 13.5px; font-weight: 700;
+  color: var(--c-text); margin-bottom: 5px;
+}
+.feature-card p {
+  font-size: 11.5px; color: var(--c-muted);
+  line-height: 1.5;
+}
+.feature-card .tag {
+  display: inline-block; margin-top: 10px;
+  font-size: 10px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+  background: #eef2ff; color: var(--c-primary);
+}
+.feature-card .tag.new {
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  color: white;
+}
+
+/* ── Progress Section ────────────────────────────────── */
+.progress-section {
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.progress-item {
+  margin-bottom: 18px;
+}
+.progress-item:last-child { margin-bottom: 0; }
+
+.progress-label {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.progress-label span { font-size: 13px; font-weight: 600; color: var(--c-text); }
+.progress-label strong { font-size: 13px; font-weight: 700; color: var(--c-primary); }
+
+.progress-bar-bg {
+  height: 8px; border-radius: 999px;
+  background: var(--c-bg); overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; border-radius: 999px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Right Column ────────────────────────────────────── */
+
+/* Activity feed */
+.activity-card {
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.activity-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.activity-dot {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0; margin-top: 1px;
+}
+
+.activity-info strong {
+  display: block; font-size: 12.5px; font-weight: 600; color: var(--c-text);
+}
+.activity-info span {
+  font-size: 11px; color: var(--c-muted); margin-top: 1px; display: block;
+}
+
+/* Quick actions */
+.quick-actions {
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.quick-btn {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 13px 14px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 12px; background: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--c-text);
+  cursor: pointer; margin-bottom: 10px;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+.quick-btn:last-child { margin-bottom: 0; }
+.quick-btn:hover {
+  border-color: var(--c-primary);
+  background: #eef2ff;
+  transform: translateX(3px);
+}
+.quick-btn .q-icon {
+  width: 34px; height: 34px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.quick-btn span { flex: 1; text-align: left; }
+.quick-btn .arr { color: var(--c-muted); font-size: 14px; }
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile sidebar toggle ───────────────────────────── */
+.sidebar-toggle {
+  display: none;
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-purple));
+  border: none; font-size: 20px; color: white;
+  box-shadow: 0 8px 24px rgba(67,56,202,0.4);
+  cursor: pointer; align-items: center; justify-content: center;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .content-grid { grid-template-columns: 1fr 300px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+  .sidebar.open { transform: translateX(0); }
+  .main-wrap { margin-left: 0; }
+  .sidebar-toggle { display: flex; }
+  .search-box { display: none; }
+  .main-content { padding: 20px 18px 32px; }
+  .topbar { padding: 0 18px; }
+  .welcome-banner { flex-direction: column; gap: 16px; text-align: center; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+
+  <!-- Brand -->
+  <div class="sidebar-brand">
+    <div class="sidebar-logo-box">
+      <img src="../assets/logo.png" alt="LearnNova">
+    </div>
+    <div class="sidebar-brand-text">
+      <h2>Learn<span>Nova</span></h2>
+      <p>AI Learning Platform</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+
+    <div class="nav-section-label">Main</div>
+
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <div class="nav-icon">🏠</div>
+      Dashboard
+    </a>
+
+    <a href="ai-tutor.html" class="nav-item" data-page="tutor">
+      <div class="nav-icon">🤖</div>
+      AI Tutor
+      <span class="nav-badge">NEW</span>
+    </a>
+
+    <a href="smart-notes.html" class="nav-item" data-page="notes">
+      <div class="nav-icon">📝</div>
+      Smart Notes
+    </a>
+
+    <a href="quiz-generator.html" class="nav-item" data-page="quiz">
+      <div class="nav-icon">❓</div>
+      Quiz Generator
+    </a>
+
+    <div class="nav-section-label">Tools</div>
+
+    <a href="study-planner.html" class="nav-item" data-page="planner">
+      <div class="nav-icon">📅</div>
+      Study Planner
+    </a>
+
+    <a href="pdf-summary.html" class="nav-item" data-page="pdf">
+      <div class="nav-icon">📄</div>
+      PDF Summary
+    </a>
+
+    <a href="analytics.html" class="nav-item" data-page="analytics">
+      <div class="nav-icon">📊</div>
+      Analytics
+    </a>
+
+    <div class="nav-section-label">Account</div>
+
+    <a href="profile.html" class="nav-item" data-page="profile">
+      <div class="nav-icon">👤</div>
+      Profile
+    </a>
+
+    <a href="#" class="nav-item" data-page="settings">
+      <div class="nav-icon">⚙️</div>
+      Settings
+    </a>
+
+    <a href="#" class="nav-item" id="logoutNav">
+      <div class="nav-icon">🚪</div>
+      Sign Out
+    </a>
+
+  </nav>
+
+  <!-- User profile at bottom -->
+  <div class="sidebar-user">
+    <div class="user-avatar-sm" id="sidebarAvatar">?</div>
+    <div class="sidebar-user-info">
+      <strong id="sidebarName">Loading...</strong>
+      <span id="sidebarEmail">...</span>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ══ MAIN WRAP ════════════════════════════════════════ -->
+<div class="main-wrap">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-greeting">
+      <h1 id="topGreeting">Good morning! 👋</h1>
+      <p id="topDate">Loading...</p>
+    </div>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search anything...">
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" title="Notifications">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+      <button class="icon-btn" title="Streak">🔥</button>
+
+      <div class="topbar-user" id="topbarUser">
+        <div class="topbar-avatar" id="topbarAvatar">?</div>
+        <span class="topbar-user-name" id="topbarName">Loading...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2>Welcome back, <span id="welcomeName">Student</span>! 🎓</h2>
+        <p>You're on a great learning streak. Keep it up and achieve your goals!</p>
+      </div>
+      <div class="welcome-cta">
+        <div class="streak-badge">
+          <span class="num">🔥 7</span>
+          <span class="lbl">Day Streak</span>
+        </div>
+        <div class="streak-badge">
+          <span class="num">⭐ 92%</span>
+          <span class="lbl">Avg Score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon-wrap" style="background:#eef2ff;">📚</div>
+        <div class="stat-info">
+          <div class="val">24</div>
+          <div class="lbl">Topics Studied</div>
+        </div>
+        <span class="stat-change up">+3 today</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrap" style="background:#fdf4ff;">🧠</div>
+        <div class="stat-info">
+          <div class="val">18</div>
+          <div class="lbl">Quizzes Taken</div>
+        </div>
+        <span class="stat-change up">+2 today</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrap" style="background:#fffbeb;">⏱️</div>
+        <div class="stat-info">
+          <div class="val">4.5h</div>
+          <div class="lbl">Study Time</div>
+        </div>
+        <span class="stat-change warn">Goal: 6h</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrap" style="background:#f0fdf4;">🎯</div>
+        <div class="stat-info">
+          <div class="val">68%</div>
+          <div class="lbl">Overall Progress</div>
+        </div>
+        <span class="stat-change up">+5% week</span>
+      </div>
+    </div>
+
+    <!-- Two column -->
+    <div class="content-grid">
+
+      <!-- Left column -->
+      <div>
+        <!-- Feature cards -->
+        <div class="section-header">
+          <h3>🚀 AI Tools</h3>
+          <a href="#">View all</a>
+        </div>
+
+        <div class="features-grid">
+
+          <a href="ai-tutor.html" class="feature-card">
+            <div class="feature-card-icon" style="background:#eef2ff;">🤖</div>
+            <h4>AI Chat Tutor</h4>
+            <p>Get instant answers to any question from your AI tutor</p>
+            <span class="tag new">NEW</span>
+          </a>
+
+          <a href="smart-notes.html" class="feature-card">
+            <div class="feature-card-icon" style="background:#fdf4ff;">📝</div>
+            <h4>Smart Notes</h4>
+            <p>Upload your PDF notes and let AI transform them</p>
+            <span class="tag new">NEW</span>
+          </a>
+
+          <a href="quiz-generator.html" class="feature-card">
+            <div class="feature-card-icon" style="background:#fff7ed;">❓</div>
+            <h4>Quiz Generator</h4>
+            <p>Generate AI quizzes on any topic instantly</p>
+            <span class="tag new">NEW</span>
+          </a>
+
+          <a href="study-planner.html" class="feature-card">
+            <div class="feature-card-icon" style="background:#eff6ff;">📅</div>
+            <h4>Study Planner</h4>
+            <p>Plan your weekly study schedule and track goals</p>
+            <span class="tag new">NEW</span>
+          </a>
+
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background:#fff1f2;">📄</div>
+            <h4>PDF Summary</h4>
+            <p>Upload any PDF and get an instant AI summary</p>
+            <span class="tag">Coming Soon</span>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background:#f0fdf4;">📊</div>
+            <h4>Analytics</h4>
+            <p>Track learning progress and daily streaks</p>
+            <span class="tag">Coming Soon</span>
+          </div>
+
+        </div>
+
+        <!-- Progress -->
+        <div class="section-header">
+          <h3>📈 Subject Progress</h3>
+          <a href="#">Details</a>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Mathematics</span>
+              <strong>78%</strong>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:78%; background:linear-gradient(90deg,#6366f1,#a855f7)"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Physics</span>
+              <strong>64%</strong>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:64%; background:linear-gradient(90deg,#3b82f6,#6366f1)"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Chemistry</span>
+              <strong>55%</strong>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:55%; background:linear-gradient(90deg,#ec4899,#a855f7)"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Computer Science</span>
+              <strong>89%</strong>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:89%; background:linear-gradient(90deg,#10b981,#3b82f6)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div>
+
+        <!-- Recent Activity -->
+        <div class="section-header">
+          <h3>⚡ Recent Activity</h3>
+          <a href="#">See all</a>
+        </div>
+
+        <div class="activity-card">
+          <div class="activity-item">
+            <div class="activity-dot" style="background:#eef2ff;">📝</div>
+            <div class="activity-info">
+              <strong>Completed Maths Quiz</strong>
+              <span>Scored 92% · 2 hours ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:#fdf4ff;">🤖</div>
+            <div class="activity-info">
+              <strong>AI Tutor Session</strong>
+              <span>Calculus Derivatives · 4 hours ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:#fff7ed;">📄</div>
+            <div class="activity-info">
+              <strong>Notes Created</strong>
+              <span>Thermodynamics Chapter 3 · Yesterday</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:#f0fdf4;">🎯</div>
+            <div class="activity-info">
+              <strong>Study Goal Achieved</strong>
+              <span>4h target met · Yesterday</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:#fff1f2;">❓</div>
+            <div class="activity-info">
+              <strong>Physics Practice Test</strong>
+              <span>Scored 74% · 2 days ago</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-header">
+          <h3>⚡ Quick Actions</h3>
+        </div>
+
+        <div class="quick-actions">
+          <a href="ai-tutor.html" class="quick-btn">
+            <div class="q-icon" style="background:#eef2ff;">🤖</div>
+            <span>Ask AI Tutor</span>
+            <span class="arr">→</span>
+          </a>
+          <a href="quiz-generator.html" class="quick-btn">
+            <div class="q-icon" style="background:#fdf4ff;">❓</div>
+            <span>Generate Quiz</span>
+            <span class="arr">→</span>
+          </a>
+          <a href="smart-notes.html" class="quick-btn">
+            <div class="q-icon" style="background:#fff7ed;">📝</div>
+            <span>Create Notes</span>
+            <span class="arr">→</span>
+          </a>
+          <button class="quick-btn" id="logoutBtn" style="border-color:#fecaca; color:#ef4444;">
+            <div class="q-icon" style="background:#fff1f2;">🚪</div>
+            <span>Sign Out</span>
+            <span class="arr">→</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Mobile sidebar toggle -->
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signOut, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const app = initializeApp({
+    apiKey: "AIzaSyAidmqsGSrr6PZZfaotOVDKFBMkjp0b8Lg",
+    authDomain: "learnnova-76c32.firebaseapp.com",
+    projectId: "learnnova-76c32",
+    storageBucket: "learnnova-76c32.firebasestorage.app",
+    messagingSenderId: "352352278095",
+    appId: "1:352352278095:web:bc44eb548ab8aac98e3c3a"
+  });
+
+  const auth = getAuth(app);
+
+  // ── Auth state ─────────────────────────────────────
+  onAuthStateChanged(auth, (user) => {
+    if (!user) { window.location.href = "login.html"; return; }
+
+    const name  = user.displayName || user.email.split("@")[0];
+    const first = name.split(" ")[0];
+    const email = user.email;
+
+    // Populate UI
+    document.getElementById("welcomeName").textContent  = first;
+    document.getElementById("sidebarName").textContent  = name;
+    document.getElementById("sidebarEmail").textContent = email;
+    document.getElementById("topbarName").textContent   = first;
+
+    // Greeting based on time
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+    document.getElementById("topGreeting").textContent = `${greet}, ${first}! 👋`;
+
+    // Date
+    document.getElementById("topDate").textContent =
+      new Date().toLocaleDateString("en-IN", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+
+    // Avatar
+    const setAvatar = (el) => {
+      if (user.photoURL) {
+        el.innerHTML = `<img src="${user.photoURL}" alt="${name}">`;
+      } else {
+        el.textContent = first.charAt(0).toUpperCase();
+      }
+    };
+    setAvatar(document.getElementById("sidebarAvatar"));
+    setAvatar(document.getElementById("topbarAvatar"));
+  });
+
+  // ── Sign out ───────────────────────────────────────
+  async function doSignOut() {
+    await signOut(auth);
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", doSignOut);
+  document.getElementById("logoutNav").addEventListener("click", doSignOut);
+
+  // ── Nav active state ───────────────────────────────
+  document.querySelectorAll(".nav-item[data-page]").forEach(item => {
+    item.addEventListener("click", (e) => {
+      if (item.id === "logoutNav") return;
+      // Only block navigation if href is "#" (no real page yet)
+      if (item.getAttribute("href") === "#") {
+        e.preventDefault();
+      }
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      item.classList.add("active");
+    });
+  });
+
+  // ── Mobile sidebar toggle ──────────────────────────
+  document.getElementById("sidebarToggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+  });
+
+</script>
+
+</body>
+</html>
